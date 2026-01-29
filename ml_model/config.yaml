@@ -1,0 +1,33 @@
+# ML Model Configuration
+model:
+  name: "XGBoost Salary Predictor"
+  type: "regression"
+  
+training:
+  test_size: 0.2
+  random_state: 42
+  n_folds: 5
+  
+xgboost_params:
+  max_depth: 6
+  learning_rate: 0.1
+  n_estimators: 200
+  subsample: 0.8
+  colsample_bytree: 0.8
+  objective: "reg:squarederror"
+  random_state: 42
+
+features:
+  numerical: 
+    - "years_experience"
+    - "company_size"
+  categorical:
+    - "location"
+    - "tech_stack"
+    - "industry"
+    
+target: "salary"
+
+performance_thresholds:
+  min_r2: 0.75
+  max_rmse: 15000
